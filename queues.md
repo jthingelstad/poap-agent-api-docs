@@ -28,6 +28,6 @@ Check the status of a POAP minting transaction. Use the `transaction_request_id`
 
 | Field | Type | Description |
 |-------|------|-------------|
-| `operation` | string | The operation type |
+| `operation` | string | The operation type (e.g. `"mintDeliveryTokenV2"`) |
 | `status` | string | Minting status: `IN_PROCESS`, `IN_PROCESS_WORKER`, `FINISH`, or `FINISH_WITH_ERROR` |
-| `result` | object\|null | Contains `tx_hash` (string) — the minting transaction hash. Only present when `status` is `FINISH` |
+| `result` | object | Contains `tx_hash` (string) — the minting transaction hash. **Note:** This field is often absent from responses, even when `status` is `FINISH`. Do not rely on its presence |

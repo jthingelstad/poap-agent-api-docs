@@ -174,7 +174,13 @@ Get event details by fancy ID string.
 
 List events in descending order by start date, paginated.
 
-**Query Parameters:** None documented (uses default pagination).
+**Query Parameters:**
+
+| Param | Type | Default | Description |
+|-------|------|---------|-------------|
+| `limit` | number | 10 | Results per page (max 1000) |
+| `offset` | number | 0 | Pagination offset |
+| `name` | string | — | Filter events by name (partial match) |
 
 **Response** (200):
 
@@ -203,19 +209,23 @@ List events in descending order by start date, paginated.
 | `country` | string | Country (optional for virtual events, max 256 chars) |
 | `event_url` | string | URL attendees should visit |
 | `image_url` | string | POAP image URL (append `?size=small` for lower resolution) |
-| `animation_url` | string | POAP animation URL |
+| `animation_url` | string | POAP animation URL (present on `/paginated-events`, absent on `/events/id` and `/events/{fancyId}`) |
 | `year` | number | Year the event took place |
-| `start_date` | string | Start date (`YYYY-MM-DD` or `MM-DD-YYYY`) |
-| `end_date` | string | End date (`YYYY-MM-DD` or `MM-DD-YYYY`) |
-| `expiry_date` | string | Last date POAPs are claimable |
+| `start_date` | string | Start date (returned as `DD-Mon-YYYY`, e.g. `"07-Dec-2021"`) |
+| `end_date` | string | End date (returned as `DD-Mon-YYYY`) |
+| `expiry_date` | string | Last date POAPs are claimable (returned as `DD-Mon-YYYY`) |
 | `timezone` | string | Timezone (e.g. `"America/New_York"`) |
+| `location_type` | string | Location type (undocumented; present on responses) |
+| `channel` | string | Channel (undocumented; present on responses) |
+| `platform` | string | Platform (undocumented; present on responses) |
+| `created_date` | string | ISO 8601 creation timestamp (present on `/events/id` and `/events/{fancyId}`, absent on `/paginated-events`) |
 | `from_admin` | boolean | Whether created by a POAP admin |
 | `virtual_event` | boolean | Whether the event is virtual (default: `false`) |
-| `event_template_id` | number | Template ID for POAP's claim page (default: `1`) |
+| `event_template_id` | number\|null | Template ID for POAP's claim page (can be `null` or `0`) |
 | `private_event` | boolean | If true, filtered from POAP frontend (default: `false`) |
 | `secret_code` | string | Six-digit edit code (only on some responses) |
 | `email` | string | Issuer's email (only on some responses) |
-| `drop_image` | [Drop Image](#drop-image-object) | Drop image details (on GET responses) |
+| `drop_image` | [Drop Image](#drop-image-object) | Drop image details (on GET responses; may be absent on older events) |
 
 ### Drop Image Object
 

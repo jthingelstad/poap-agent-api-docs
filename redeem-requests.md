@@ -31,9 +31,11 @@ Get the number of active redeem requests for an event.
 | Param | Type | Description |
 |-------|------|-------------|
 | `event_id` | number | Numeric event ID (e.g. `16947`) |
-| `redeem_type` | string | Filter by redeem method: `qr_code`, `secret_website`, or `secret_word` |
+| `redeem_type` | string | **Required.** Redeem method: `qr_code`, `secret_website`, or `secret_word`. Omitting this parameter returns a 503 error |
 
-**Response** (200):
+**Response** (200): Array of objects. Returns an empty array `[]` when there are no active requests.
+
+When active requests exist, each object contains:
 
 | Field | Type | Description |
 |-------|------|-------------|

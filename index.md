@@ -74,7 +74,7 @@ All other endpoints are open (API key only).
 ## Common Workflow: Check if an Address Holds a POAP
 
 ```
-GET /actions/scan/{address}/{eventId}  → returns array (empty = no POAP)
+GET /actions/scan/{address}/{eventId}  → returns Token object (200) or 404 if not held
 ```
 
 ## Gotchas and Known Quirks
@@ -101,22 +101,24 @@ Use `transaction-requests` to poll for mint completion (status = `FINISH`).
 
 ### `chain` vs `layer`
 Token endpoints use two different fields for the same concept:
-- `chain`: `"mainnet"` or `"xdai"` (on `/actions/scan` responses)
-- `layer`: `"Layer1"` or `"Layer2"` (on `GET /token/{tokenId}` responses)
+- `chain`: `"homestead"` (Ethereum), `"xdai"` (Gnosis), `"base"`, `"matic"` (Polygon), `"arbitrum-one"`, `"celo"`, `"chiliz"`, `"mantle"`, `"unichain"` (on `/actions/scan` responses)
+- `layer`: `"Layer1"` (Ethereum) or `"Layer2"` (all other chains) (on `GET /token/{tokenId}` responses)
 
 ### `timezone` Field Means Different Things
 - On Event objects: IANA timezone string (e.g. `"America/New_York"`)
 - On Secret Requests: numeric UTC offset (`-12` to `12`)
 
 ### Date Formats
-The API accepts dates as `YYYY-MM-DD` or `MM-DD-YYYY`. Prefer `YYYY-MM-DD` (ISO 8601) for clarity.
+The API accepts dates as `YYYY-MM-DD` or `MM-DD-YYYY` for input. However, responses return dates in `DD-Mon-YYYY` format (e.g. `"07-Dec-2021"`). The `/delivery-addresses/{id}/address/{address}` endpoint is an exception, returning ISO 8601 timestamps (e.g. `"2026-02-16T06:00:00.000Z"`).
 
 ### Plural Names That Accept Singular Values
 - `event_ids` in deliveries is a **string** containing a single numeric ID (not an array)
 - `secret_codes` in deliveries is a **string** containing a single six-digit code (not an array)
 
 ### Event Object Varies by Endpoint
-The Event object returned by token/scan endpoints (`tokens.md`) is a subset — it omits `animation_url`, `from_admin`, `virtual_event`, `event_template_id`, and `private_event`, but adds `supply` and `drop_image`. The canonical full Event object is defined in [events.md](events.md).
+The Event object returned by token/scan endpoints (`tokens.md`) is a subset — it omits `animation_url`, `from_admin`, `virtual_event`, `event_template_id`, `private_event`, and `drop_image`, but adds `supply` (on scan endpoints only). The canonical full Event object is defined in [events.md](events.md).
+
+The full Event object itself also varies: `animation_url` is only present on `/paginated-events` (not on `/events/id` or `/events/{fancyId}`), while `created_date` is only present on `/events/id` and `/events/{fancyId}` (not on `/paginated-events`). `drop_image` may be absent on older events.
 
 ### Endpoint Path Prefixes Are Inconsistent
 The API mixes singular and plural path prefixes:

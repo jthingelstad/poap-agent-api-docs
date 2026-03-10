@@ -21,7 +21,7 @@ Health check for the API. A 200 status indicates the API is up and running.
 **Response** (200):
 
 ```json
-{ "status": "string" }
+{ "status": "healthy" }
 ```
 
 ---

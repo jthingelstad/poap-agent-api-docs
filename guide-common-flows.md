@@ -31,7 +31,7 @@ Need more codes? Use `POST /redeem-requests`.
 
 **Options:**
 
-- **Option 1 (fastest):** `GET /actions/scan/{address}/{eventId}` — check if a specific address holds a POAP for one event.
+- **Option 1 (fastest):** `GET /actions/scan/{address}/{eventId}` — returns a Token object (200) if the address holds the POAP, or 404 if not.
 - **Option 2:** `GET /actions/scan/{address}` — get all POAPs for an address, then check for the target event ID client-side.
 - **Option 3:** `GET /event/{id}/poaps` — get all addresses holding a POAP for an event, then check if the user's address is in the list.
 
@@ -55,7 +55,7 @@ Need more codes? Use `POST /redeem-requests`.
    - One pending request per distribution method is allowed at a time.
 
 3. **Wait for Curation Body review** (up to 24 hours):
-   - Poll `GET /redeem-requests/active/count?event_id={id}` — a result of `0` means no pending requests.
+   - Poll `GET /redeem-requests/active/count?event_id={id}&redeem_type=qr_code` — an empty array `[]` means no pending requests. Note: `redeem_type` is required.
    - The Curation Body may email `curation@poap.io` requesting changes.
 
 4. **Retrieve mint links:** `POST /event/{id}/qr-codes` with `secret_code`.

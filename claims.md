@@ -39,7 +39,7 @@ Claim a POAP using a previously created mint-link. Retrieve the mint-link's `sec
 
 **Response** (200): [Claim object](#claim-object)
 
-Note: The POST response does not include `tx_hash`, `secret`, `event_template`, `tx_status`, or `result` fields. It includes `transaction_request_id` instead — use `GET /transaction-requests/{id}` to check transaction status.
+Note: The POST response does not include `tx_hash`, `secret`, `tx_status`, or `result` fields. It includes `transaction_request_id` instead — use `GET /transaction-requests/{id}` to check transaction status.
 
 ---
 
@@ -83,10 +83,9 @@ Look up information on an individual mint-link including claim status, `secret` 
 
 | Field | Type | Description |
 |-------|------|-------------|
-| `tx_hash` | string | Gnosis Chain transaction hash (e.g. `"0x238b1f..."`) |
-| `secret` | string | Authentication code unique to this mint-link (needed for POST claim) |
+| `tx_hash` | string | Transaction hash (e.g. `"0x238b1f..."`) |
+| `secret` | string | Authentication code unique to this mint-link (needed for POST claim). May return `"NOT_REQUIRED_ANYMORE"` for already-claimed links |
 | `tx_status` | string | Minting transaction status: `waiting_tx`, `pending`, `passed`, `failed`, or `bumped` |
-| `event_template` | [Event Template](#event-template-object)\|null | Claim page template, if any |
 | `result` | object\|null | Contains `token` (number) — the token ID, when minting is complete |
 
 **Additional field on POST response only:**
@@ -109,37 +108,14 @@ Look up information on an individual mint-link including claim status, `secret` 
 | `image_url` | string | POAP image URL (append `?size=small` for lower resolution) |
 | `animation_url` | string | POAP animation URL |
 | `year` | number | Year the event took place |
-| `start_date` | string | Start date (`YYYY-MM-DD` or `MM-DD-YYYY`) |
-| `end_date` | string | End date (`YYYY-MM-DD` or `MM-DD-YYYY`) |
-| `expiry_date` | string | Last date POAPs are claimable (`YYYY-MM-DD` or `MM-DD-YYYY`) |
+| `start_date` | string | Start date (returned as `DD-Mon-YYYY`, e.g. `"07-Dec-2021"`) |
+| `end_date` | string | End date (returned as `DD-Mon-YYYY`) |
+| `expiry_date` | string | Last date POAPs are claimable (returned as `DD-Mon-YYYY`) |
 | `timezone` | string | Timezone (e.g. `"America/New_York"`) |
+| `location_type` | string | Location type |
+| `channel` | string | Channel |
+| `platform` | string | Platform |
 | `from_admin` | boolean | Whether created by a POAP admin |
 | `virtual_event` | boolean | Whether the event is virtual (default: `false`) |
-| `event_template_id` | number | Template ID for POAP's claim page (default: `1`) |
+| `event_template_id` | number\|null | Template ID for POAP's claim page (can be `null` or `0`) |
 | `private_event` | boolean | If true, filtered from POAP frontend; use for test events (default: `false`) |
-
-### Event Template Object
-
-Nullable. Defines the visual theme for the POAP claim page.
-
-| Field | Type | Description |
-|-------|------|-------------|
-| `id` | number | Template ID |
-| `name` | string | Template name |
-| `title_image` | string | Title image URL |
-| `title_link` | string | Title link URL |
-| `header_link_text` | string | Header link display text |
-| `header_link_url` | string | Header link URL |
-| `header_color` | string | Header background color |
-| `header_link_color` | string | Header link color |
-| `main_color` | string | Main area color |
-| `footer_color` | string | Footer color |
-| `left_image_url` | string | Left image URL |
-| `left_image_link` | string | Left image link URL |
-| `right_image_url` | string | Right image URL |
-| `right_image_link` | string | Right image link URL |
-| `mobile_image_url` | string | Mobile image URL |
-| `mobile_image_link` | string | Mobile image link URL |
-| `footer_icon` | string | Footer icon URL |
-| `created_date` | string | Creation date |
-| `is_active` | boolean | Whether the template is active |

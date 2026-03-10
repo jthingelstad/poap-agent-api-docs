@@ -172,6 +172,8 @@ List all addresses eligible to claim a delivery, paginated.
 
 ### Delivery Object
 
+Note: The fields returned vary by endpoint. See notes below.
+
 | Field | Type | Description |
 |-------|------|-------------|
 | `id` | number | Numeric delivery ID |
@@ -186,9 +188,10 @@ List all addresses eligible to claim a delivery, paginated.
 | `event_ids` | string | Numeric drop ID (pattern: `^[1-9][0-9]*$`) |
 | `image` | string | Image URL for card and page views |
 | `active` | boolean | Whether the delivery is claimable (via website or API) |
-| `claimed_addresses` | number | Count of addresses that have claimed |
-| `total_addresses` | number | Total eligible addresses |
-| `private` | boolean | If true, hidden from poap.delivery homepage but still accessible via direct slug URL |
+| `approved` | boolean | Whether the delivery has been approved by the Curation Body |
+| `claimed_addresses` | number | Count of addresses that have claimed (on `GET /delivery/{id}` only) |
+| `total_addresses` | number | Total eligible addresses (on `GET /delivery/{id}` only) |
+| `private` | boolean | If true, hidden from poap.delivery homepage but still accessible via direct slug URL (on `GET /deliveries` only) |
 
 ### Delivery Address Object
 
@@ -197,7 +200,7 @@ List all addresses eligible to claim a delivery, paginated.
 | `address` | string | Collector's Ethereum address or ENS |
 | `claimed` | boolean | Whether this address has claimed the delivery |
 | `event_ids` | string | Numeric drop ID |
-| `events` | Event[] | Array of events the address can claim |
+| `events` | Event[] | Array of events the address can claim (only present on `GET /delivery-addresses/{id}/address/{address}`, not on the paginated listing) |
 
 ### Event Object
 
@@ -213,11 +216,14 @@ List all addresses eligible to claim a delivery, paginated.
 | `image_url` | string | POAP image URL (append `?size=small` for lower resolution) |
 | `animation_url` | string | POAP animation URL |
 | `year` | number | Year the event took place |
-| `start_date` | string | Start date (`YYYY-MM-DD` or `MM-DD-YYYY`) |
-| `end_date` | string | End date (`YYYY-MM-DD` or `MM-DD-YYYY`) |
-| `expiry_date` | string | Last date POAPs are claimable (`YYYY-MM-DD` or `MM-DD-YYYY`) |
+| `start_date` | string | Start date (returned as ISO 8601 timestamp, e.g. `"2026-02-16T06:00:00.000Z"`) |
+| `end_date` | string | End date (returned as ISO 8601 timestamp) |
+| `expiry_date` | string | Last date POAPs are claimable (returned as ISO 8601 timestamp) |
 | `timezone` | string | Timezone (e.g. `"America/New_York"`) |
+| `location_type` | string | Location type |
+| `channel` | string | Channel |
+| `platform` | string | Platform |
 | `from_admin` | boolean | Whether created by a POAP admin |
 | `virtual_event` | boolean | Whether the event is virtual (default: `false`) |
-| `event_template_id` | number | Template ID for POAP's claim page (default: `1`) |
+| `event_template_id` | number\|null | Template ID for POAP's claim page (can be `null` or `0`) |
 | `private_event` | boolean | If true, filtered from POAP frontend; use for test events (default: `false`) |
