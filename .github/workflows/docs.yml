@@ -1,0 +1,23 @@
+name: Docs
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+      - name: Lint Markdown
+        run: npx --yes markdownlint-cli@0.49.1 --config .markdownlint.jsonc '*.md'
+      - name: Validate internal links
+        run: node .github/scripts/validate-markdown-links.mjs
