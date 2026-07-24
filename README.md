@@ -1,8 +1,16 @@
 # POAP API Docs
 
+> [!IMPORTANT]
+> **Historical reference — the POAP platform was sunset on July 31, 2026.**
+> POAP's creators wound down the platform, and the live API (`api.poap.tech`,
+> `auth.accounts.poap.xyz`) is no longer available. These docs are preserved as a
+> historical record of how the POAP API worked; **they can no longer be verified
+> against a live endpoint, and the endpoints described here should not be called.**
+> Historical POAP data is being preserved at <https://poaparchive.com>.
+
 This repo is a working Markdown reference for the POAP API.
 
-It is not an SDK, app, or test harness. The primary contents are endpoint references, workflow guides, and notes about quirks discovered through live verification.
+It is not an SDK, app, or test harness. The primary contents are endpoint references, workflow guides, and notes about quirks discovered through live verification. (As of the July 31, 2026 sunset, live verification is no longer possible — see the note above.)
 
 ## What Is Here
 
@@ -23,7 +31,7 @@ Use this repo when you need to:
 
 ## Guidance For Agents
 
-Agents working in this repo should treat it as a documentation source of truth that still needs verification against the live API when accuracy matters.
+Agents working in this repo should treat it as a **historical** documentation source. The live POAP API was sunset on July 31, 2026, so the verification steps below no longer apply — the endpoints cannot be reached and must not be called. The guidance is retained for context on how the API behaved.
 
 Rules:
 
